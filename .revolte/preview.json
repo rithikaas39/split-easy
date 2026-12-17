@@ -5,7 +5,7 @@
   "install": [
     {
       "name": "Install npm dependencies",
-      "check": "test -x node_modules/.bin/vite",
+      "check": "test -x node_modules/.bin/vite && test -d node_modules/express",
       "run": "npm ci"
     }
   ],

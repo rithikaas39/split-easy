@@ -1,0 +1,65 @@
+revolte:
+  version: "1"
+  project: split-easy
+  appName: test
+  env:
+    preview:
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.ts
+          specifications: { cpu: 2, memory: 2, storage: 30 }
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+            variables:
+              NODE_ENV: production
+              PORT: "8080"
+              DATABASE_PATH: /app/data/spliteasy.sqlite
+              WEB_DIST: dist
+              MAIL_DISABLED: "1"
+    qa:
+      branch: qa
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.ts
+          specifications: { cpu: 2, memory: 2, storage: 30 }
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+    staging:
+      branch: staging
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.ts
+          specifications: { cpu: 2, memory: 2, storage: 30 }
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: shared
+    production:
+      branch: main
+      services:
+        rid_1:
+          type: WEB_SERVICE
+          name: web
+          entryPoint: server/index.ts
+          specifications:
+            cpu: 2
+            memory: 2
+            storage: 50
+            autoScaling:
+              replica:
+                min: 1
+                max: 3
+          properties:
+            health: /api/health
+            port: 8080
+            loadBalancerMode: dedicated

@@ -207,6 +207,7 @@ export function createApp(db: DatabaseSync, notifications?: Notifications) {
     notifications?.enqueue(groupId, members, kind, req.get("Idempotency-Key")!);
   }
 
+  api.get("/health", (_req, res) => res.json({ status: "ok" }));
   api.get("/groups", (_req, res) =>
     res.json({ groups: groups(db), mailEnabled: !!notifications }),
   );

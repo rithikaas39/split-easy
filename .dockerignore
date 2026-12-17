@@ -1,0 +1,12 @@
+.git
+.revolte
+.skills
+node_modules
+dist
+.preview-dist
+data
+coverage
+**/.env
+**/.env.*
+**/*.sqlite*
+**/*.log

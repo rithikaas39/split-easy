@@ -32,6 +32,16 @@ export async function fixture(t: TestContext) {
   return { api, path, a, b, c, expense, details };
 }
 
+test("health endpoint returns JSON before any groups exist", async (t) => {
+  const db = openDatabase(":memory:");
+  t.after(() => db.close());
+  const api = await client(t, db);
+  assert.deepEqual(await api("GET", "/health"), {
+    status: 200,
+    data: { status: "ok" },
+  });
+});
+
 test("validates names, group scoping, dates, amounts and participant input", async (t) => {
   const { api, path, b, expense } = await fixture(t);
   for (const name of ["", "x".repeat(51), " a "]) {

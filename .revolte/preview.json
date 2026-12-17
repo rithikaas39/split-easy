@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "start": "MAIL_DISABLED=1 DATABASE_PATH=data/preview.sqlite WEB_DIST=.preview-dist npm start",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Install npm dependencies",
+      "check": "test -x node_modules/.bin/vite",
+      "run": "npm ci"
+    }
+  ],
+  "build": [
+    {
+      "name": "Build the preview frontend",
+      "run": "npm run build -- --outDir .preview-dist"
+    }
+  ]
+}

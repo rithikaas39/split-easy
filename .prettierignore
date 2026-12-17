@@ -1,0 +1,6 @@
+package-lock.json
+.skills/
+node_modules/
+dist/
+.preview-dist/
+data/

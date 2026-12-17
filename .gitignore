@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.preview-dist/
+data/
+coverage/
+*.sqlite*
+*.log
+.env
+.env.*
+!.env.example

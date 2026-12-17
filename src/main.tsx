@@ -71,6 +71,93 @@ function Brand() {
   );
 }
 
+function AuthPage({ onBack }: { onBack: () => void }) {
+  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [notice, setNotice] = useState("");
+  return (
+    <main className="auth-page">
+      <div className="auth-card">
+        <button className="auth-back" type="button" onClick={onBack}>
+          ← Back to SplitEasy
+        </button>
+        <Brand />
+        <p className="eyebrow">YOUR SHARED EXPENSES</p>
+        <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+        <p className="auth-intro">
+          {mode === "login"
+            ? "Sign in to continue to your workspace."
+            : "Sign up to get started with SplitEasy."}
+        </p>
+        <div className="auth-tabs" role="group" aria-label="Account action">
+          <button
+            type="button"
+            aria-pressed={mode === "login"}
+            onClick={() => {
+              setMode("login");
+              setNotice("");
+            }}
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "signup"}
+            onClick={() => {
+              setMode("signup");
+              setNotice("");
+            }}
+          >
+            Sign up
+          </button>
+        </div>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            setNotice(
+              "Authentication is not enabled yet. No account was created and no credentials were sent.",
+            );
+          }}
+        >
+          {mode === "signup" && (
+            <label className="auth-field">
+              Name
+              <input autoComplete="name" name="name" required />
+            </label>
+          )}
+          <label className="auth-field">
+            Email
+            <input autoComplete="email" name="email" type="email" required />
+          </label>
+          <label className="auth-field">
+            Password
+            <input
+              autoComplete={
+                mode === "login" ? "current-password" : "new-password"
+              }
+              name="password"
+              type="password"
+              minLength={8}
+              required
+            />
+          </label>
+          <button className="button primary auth-submit" type="submit">
+            {mode === "login" ? "Log in" : "Create account"}
+          </button>
+        </form>
+        {notice && (
+          <p className="auth-notice" role="status">
+            {notice}
+          </p>
+        )}
+        <p className="auth-disclaimer">
+          This is a preview only. Accounts and sign-in are not connected; the
+          shared workspace remains available without authentication.
+        </p>
+      </div>
+    </main>
+  );
+}
+
 function GroupLink({
   id,
   current,
@@ -116,6 +203,7 @@ function App() {
   const [editor, setEditor] = useState<Editor>();
   const [notice, setNotice] = useState("");
   const [sidebar, setSidebar] = useState(false);
+  const [showAuth, setShowAuth] = useState(false);
   useEffect(() => {
     const pop = () => {
       setGroupId(groupFromUrl());
@@ -151,6 +239,7 @@ function App() {
     });
   }
   const current = groups?.value?.groups.find((g) => g.id === groupId);
+  if (showAuth) return <AuthPage onBack={() => setShowAuth(false)} />;
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Sidebar">
@@ -235,6 +324,12 @@ function App() {
           <span className="top-tag">
             <span /> Shared workspace
           </span>
+          <button
+            className="button secondary auth-open"
+            onClick={() => setShowAuth(true)}
+          >
+            Log in / Sign up
+          </button>
         </header>
         <main id="main" className="content">
           {groupId ? (
